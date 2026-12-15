@@ -2,6 +2,7 @@ using SixLabors.ImageSharp;
 using SixLabors.ImageSharp.PixelFormats;
 using SixLabors.ImageSharp.Processing;
 using Streetcode.BLL.Interfaces.ImageComparator;
+using Streetcode.BLL.Interfaces.Logging;
 
 namespace Streetcode.BLL.Services.ImageComparator;
 
@@ -9,6 +10,12 @@ public class ImageHashGeneratorService : IImageHashGeneratorService
 {
     private const int FixedWidth = 9;
     private const int FixedHeight = 8;
+    private readonly ILoggerService _logger;
+
+    public ImageHashGeneratorService(ILoggerService logger)
+    {
+        _logger = logger;
+    }
 
     public ulong GenerateImageHash(string? imgBase64)
     {
@@ -29,7 +36,7 @@ public class ImageHashGeneratorService : IImageHashGeneratorService
         }
         catch (Exception e)
         {
-            Console.WriteLine(e);
+            _logger.LogError(e, "Failed to generate image hash.");
             return 0;
         }
     }
