@@ -1,6 +1,8 @@
-using Hangfire;
+﻿using Hangfire;
 using Streetcode.BLL.Interfaces.Audio;
 using Streetcode.BLL.Interfaces.Image;
+using Streetcode.WebApi.Configuration;
+using Microsoft.Extensions.Options;
 
 namespace Streetcode.WebApi.Extensions;
 
@@ -8,6 +10,7 @@ public static class RecurringJobExtensions
 {
     public static void AddCleanAudiosJob(this WebApplication app)
     {
+        var recurringJobs = app.Services.GetRequiredService<IOptions<RecurringJobsOptions>>().Value;
         var serviceScopeFactory = app.Services.GetService<IServiceScopeFactory>();
         using var scope = serviceScopeFactory?.CreateScope();
         var recurringJobManager = scope?.ServiceProvider.GetService<IRecurringJobManager>();
@@ -22,13 +25,14 @@ public static class RecurringJobExtensions
             recurringJobManager.AddOrUpdate(
                 "Clean audio that are not used in streetcodes",
                 () => audioService.CleanUnusedAudiosAsync(),
-                app.Configuration.GetSection("RecurringJobs")["AudioCleaningFrequency"],
+                recurringJobs.AudioCleaningFrequency,
                 options);
         }
     }
 
     public static void AddCleanImagesJob(this WebApplication app)
     {
+        var recurringJobs = app.Services.GetRequiredService<IOptions<RecurringJobsOptions>>().Value;
         var serviceScopeFactory = app.Services.GetService<IServiceScopeFactory>();
         using var scope = serviceScopeFactory?.CreateScope();
         var recurringJobManager = scope?.ServiceProvider.GetService<IRecurringJobManager>();
@@ -43,7 +47,7 @@ public static class RecurringJobExtensions
             recurringJobManager.AddOrUpdate(
                 "Clean images that are not used",
                 () => imageService.CleanUnusedImagesAsync(),
-                app.Configuration.GetSection("RecurringJobs")["ImageCleaningFrequency"],
+                recurringJobs.ImageCleaningFrequency,
                 options);
         }
     }

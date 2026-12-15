@@ -6,6 +6,8 @@ using Streetcode.BLL.Services.BlobStorageService;
 using Streetcode.BLL.Services.Instagram;
 using Streetcode.BLL.Services.Payment;
 using Streetcode.WebApi.Middleware.ApiRequestResponseMiddleware;
+using Streetcode.WebApi.Configuration;
+using Microsoft.Extensions.Options;
 
 namespace Streetcode.WebApi.Extensions;
 
@@ -16,6 +18,14 @@ public static class ConfigureHostBuilderExtensions
         var environment = Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT") ?? "Local";
 
         builder.Configuration.ConfigureCustom(environment);
+    }
+
+    public static void ConfigureRecurringJobs(this IServiceCollection services, WebApplicationBuilder builder)
+    {
+        services.AddSingleton<IValidateOptions<RecurringJobsOptions>, RecurringJobsOptionsValidator>();
+        services.AddOptions<RecurringJobsOptions>()
+            .Bind(builder.Configuration.GetSection(RecurringJobsOptions.SectionName))
+            .ValidateOnStart();
     }
 
     public static void ConfigureBlob(this IServiceCollection services, WebApplicationBuilder builder)
