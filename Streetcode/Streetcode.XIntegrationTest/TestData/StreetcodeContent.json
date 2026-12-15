@@ -1,0 +1,15 @@
+﻿{
+  "Index": 1,
+  "Teaser": "Test_Teaser",
+  "DateString": "Test_Date",
+  "Alias": "Test_Alias",
+  "Status": 1,
+  "Title": "Test_Title",
+  "TransliterationUrl": "111-111-111-111-111",
+  "ViewCount": 1,
+  "CreatedAt": "2000-11-11 11:11:11.1111111",
+  "UpdatedAt": "2001-11-11 11:11:11.1111111",
+  "EventStartOrPersonBirthDate": "2000-11-11 11:11:11.1111111",
+  "EventEndOrPersonDeathDate": "2000-11-11 11:11:11.1111111",
+  "UserId": "Test_User_Admin_qwe123456rty#"
+}
